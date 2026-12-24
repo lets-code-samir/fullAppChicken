@@ -53,6 +53,11 @@ loadProducts()
 
 function playAddToCartSound() {
 
+    // Mobile vibration
+    if (navigator.vibrate) {
+        navigator.vibrate(100);
+    }
+
     const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
     const oscillator = audioContext.createOscillator();
