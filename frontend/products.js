@@ -51,7 +51,27 @@ async function loadProducts() {
 
 loadProducts() 
 
+function playAddToCartSound() {
 
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(700, audioContext.currentTime);
+    oscillator.frequency.setValueAtTime(1000, audioContext.currentTime + 0.1);
+
+    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.3);
+}
 
 function addToCart(e) {
 
@@ -77,6 +97,7 @@ function addToCart(e) {
     }
 
     localStorage.setItem("cart", JSON.stringify(cart));
+    playAddToCartSound()
     updateCartCount()
 
     
